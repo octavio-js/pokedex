@@ -1,11 +1,27 @@
 package api
 
 import (
-	"net/http"
 	"encoding/json"
+	"io"
+	"net/http"
+	"time"
+
+	"github.com/octavio-js/pokedex/cache"
 )
 
+var c = cache.NewCache(5 * time.Second)
+
 func GetMaps(url string) (result MapsResult, err error) {
+	if val, found := c.Get(url); found {
+		var cachedData MapsResult
+		cachedErr := json.Unmarshal(val, &cachedData)
+		if cachedErr != nil {
+			return MapsResult{}, cachedErr
+		}
+
+		return cachedData, nil
+	}
+
 	res, err := http.Get(url)
 	if err != nil {
 		return MapsResult{}, err
@@ -14,10 +30,17 @@ func GetMaps(url string) (result MapsResult, err error) {
 
 	var data MapsResult
 
-	err = json.NewDecoder(res.Body).Decode(&data)
+	bytes, err := io.ReadAll(res.Body)
 	if err != nil {
 		return MapsResult{}, err
 	}
+
+	err = json.Unmarshal(bytes, &data)
+	if err != nil {
+		return MapsResult{}, err
+	}
+
+	c.Add(url, bytes)
 
 	return data, nil
 }
