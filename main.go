@@ -1,7 +1,19 @@
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"github.com/octavio-js/pokedex/util"
+)
 
 func main() {
-	fmt.Println("Hello, World!")
+	scanner := bufio.NewScanner(os.Stdin)
+
+	for {
+		fmt.Print("Pokedex > ")
+		scanner.Scan()
+		str := util.CleanInput(scanner.Text())
+		fmt.Printf("Your command was: %s\n", str[0])
+	}
 }

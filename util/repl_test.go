@@ -38,7 +38,7 @@ func TestCleanInput(t *testing.T) {
 	}
 
 	for _, c := range cases {
-		actual := cleanInput(c.input)
+		actual := CleanInput(c.input)
 		if len(actual) != len(c.expected) {
 			t.Error("function did not return expected output:")
 			t.Errorf("Expected: %v", c.expected)
