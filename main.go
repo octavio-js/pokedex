@@ -15,8 +15,8 @@ func main() {
 		scanner.Scan()
 		command := util.CleanInput(scanner.Text())[0]
 
-		if val, ok := util.Commands[command]; ok {
-			err := val.Callback()
+		if val, ok := util.Con.Commands[command]; ok {
+			err := val.Callback(&util.Con)
 			if err != nil {
 				fmt.Printf("error: %v", err)
 			}

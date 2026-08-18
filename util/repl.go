@@ -21,16 +21,16 @@ func CleanInput(text string) []string {
 	return newArr
 }
 
-func CommandExit() error {
+func CommandExit(config *Config) error {
 	fmt.Println("Closing the Pokedex... Goodbye!")
 	os.Exit(0)
 	return nil
 }
 
-func CommandHelp() error {
+func CommandHelp(config *Config) error {
 	fmt.Println("Welcome to the Pokedex!")
 	fmt.Printf("Usage:\n\n")
-	for _, val := range Commands {
+	for _, val := range config.Commands {
 		fmt.Printf("%s: %s\n", val.Name, val.Description)
 	}
 
