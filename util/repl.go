@@ -1,6 +1,10 @@
 package util
 
-import "strings"
+import (
+	"fmt"
+	"os"
+	"strings"
+)
 
 func CleanInput(text string) []string {
 	text = strings.ToLower(strings.Trim(text, " "))
@@ -15,4 +19,20 @@ func CleanInput(text string) []string {
 	}
 
 	return newArr
+}
+
+func CommandExit() error {
+	fmt.Println("Closing the Pokedex... Goodbye!")
+	os.Exit(0)
+	return nil
+}
+
+func CommandHelp() error {
+	fmt.Println("Welcome to the Pokedex!")
+	fmt.Printf("Usage:\n\n")
+	for _, val := range Commands {
+		fmt.Printf("%s: %s\n", val.Name, val.Description)
+	}
+
+	return nil
 }

@@ -13,7 +13,15 @@ func main() {
 	for {
 		fmt.Print("Pokedex > ")
 		scanner.Scan()
-		str := util.CleanInput(scanner.Text())
-		fmt.Printf("Your command was: %s\n", str[0])
+		command := util.CleanInput(scanner.Text())[0]
+
+		if val, ok := util.Commands[command]; ok {
+			err := val.Callback()
+			if err != nil {
+				fmt.Printf("error: %v", err)
+			}
+		} else {
+			fmt.Println("Unknown command")
+		}
 	}
 }
