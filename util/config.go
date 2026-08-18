@@ -1,7 +1,9 @@
 package util
 
 type Config struct {
-	Commands map[string]CliCommand
+	Commands    map[string]CliCommand
+	NextURL     string
+	PreviousURL *string
 }
 
 var Con Config
@@ -18,6 +20,16 @@ func init() {
 				Name:        "help",
 				Description: "Display a help message",
 				Callback:    CommandHelp,
+			},
+			"map": {
+				Name:        "map",
+				Description: "Display 20 location areas",
+				Callback:    Map,
+			},
+			"mapb": {
+				Name: "mapb",
+				Description: "Display the previous 20 location areas",
+				Callback: MapB,
 			},
 		},
 	}
