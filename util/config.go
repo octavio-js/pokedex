@@ -1,10 +1,13 @@
 package util
 
+import "github.com/octavio-js/pokedex/api"
+
 type Config struct {
 	Commands    map[string]CliCommand
 	NextURL     string
 	PreviousURL *string
 	Argument    string
+	Pokedex     map[string]api.PokemonResult
 }
 
 var Con Config
@@ -37,6 +40,12 @@ func init() {
 				Description: "List all the Pokemon in an area",
 				Callback:    Explore,
 			},
+			"catch": {
+				Name:        "catch <pokemon_name>",
+				Description: "Catch a pokemon",
+				Callback:    Catch,
+			},
 		},
+		Pokedex: map[string]api.PokemonResult{},
 	}
 }

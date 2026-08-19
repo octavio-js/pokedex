@@ -78,3 +78,37 @@ func GetLocationInfo(url string) (result LocationResult, err error) {
 
 	return data, nil
 }
+
+func GetPokemon(url string) (result PokemonResult, err error) {
+	if val, found := c.Get(url); found {
+		var cachedData PokemonResult
+		cachedErr := json.Unmarshal(val, &cachedData)
+		if cachedErr != nil {
+			return PokemonResult{}, cachedErr
+		}
+
+		return cachedData, nil
+	}
+
+	res, err := http.Get(url)
+	if err != nil {
+		return PokemonResult{}, err
+	}
+	defer res.Body.Close()
+
+	var data PokemonResult
+
+	bytes, err := io.ReadAll(res.Body)
+	if err != nil {
+		return PokemonResult{}, err
+	}
+
+	err = json.Unmarshal(bytes, &data)
+	if err != nil {
+		return PokemonResult{}, err
+	}
+
+	c.Add(url, bytes)
+
+	return data, nil
+}

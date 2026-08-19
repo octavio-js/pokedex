@@ -2,9 +2,10 @@ package util
 
 import (
 	"fmt"
+	"github.com/octavio-js/pokedex/api"
+	"math/rand"
 	"os"
 	"strings"
-	"github.com/octavio-js/pokedex/api"
 )
 
 func CleanInput(text string) []string {
@@ -94,5 +95,33 @@ func Explore(config *Config) error {
 		fmt.Println(pokemon.Pokemon.Name)
 	}
 
+	return nil
+}
+
+func Catch(config *Config) error {
+	if _, exists := config.Pokedex[config.Argument]; exists {
+		fmt.Printf("You have already caught '%s'!\n", config.Argument)
+		return nil
+	}
+
+	url := fmt.Sprintf("https://pokeapi.co/api/v2/pokemon/%s/", config.Argument)
+
+	pokemon, err := api.GetPokemon(url)
+	if err != nil {
+		return err
+	}
+
+	baseCatchChance := 40.0
+	probability := baseCatchChance / (baseCatchChance + float64(pokemon.BaseExperience))
+	chance := rand.Float64()
+
+	fmt.Printf("Throwing a Pokeball at %s...\n", pokemon.Name)
+	if chance < probability {
+		fmt.Printf("%s was caught!\n", pokemon.Name)
+		config.Pokedex[pokemon.Name] = pokemon
+		return nil
+	}
+
+	fmt.Printf("%s ran away!\n", pokemon.Name)
 	return nil
 }
