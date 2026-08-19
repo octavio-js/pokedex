@@ -50,6 +50,11 @@ func init() {
 				Description: "Inspect a Pokemon from your Pokedex",
 				Callback: Inspect,
 			},
+			"pokedex": {
+				Name: "pokedex",
+				Description: "View all the Pokemons you have caught",
+				Callback: Pokedex,
+			},
 		},
 		Pokedex: map[string]api.PokemonResult{},
 	}

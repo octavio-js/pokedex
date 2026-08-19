@@ -142,3 +142,13 @@ func Inspect(config *Config) error {
 
 	return nil
 }
+
+func Pokedex(config *Config) error {
+	fmt.Println("Your Pokedex:")
+	fmt.Println("===========================")
+	for _, pokemon := range config.Pokedex {
+		fmt.Println("  - ", pokemon.Name)
+	}
+	fmt.Println("===========================")
+	return nil
+}
