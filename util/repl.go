@@ -79,3 +79,20 @@ func MapB(config *Config) error {
 
 	return nil
 }
+
+func Explore(config *Config) error {
+	url := fmt.Sprintf("https://pokeapi.co/api/v2/location-area/%s/", config.Argument)
+
+	pokemons, err := api.GetLocationInfo(url)
+	if err != nil {
+		return err
+	}
+
+	fmt.Printf("Exploring %s...\n", config.Argument)
+	fmt.Println("Found Pokemon:")
+	for _, pokemon := range pokemons.PokemonEncounters {
+		fmt.Println(pokemon.Pokemon.Name)
+	}
+
+	return nil
+}

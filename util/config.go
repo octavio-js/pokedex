@@ -4,6 +4,7 @@ type Config struct {
 	Commands    map[string]CliCommand
 	NextURL     string
 	PreviousURL *string
+	Argument    string
 }
 
 var Con Config
@@ -27,9 +28,14 @@ func init() {
 				Callback:    Map,
 			},
 			"mapb": {
-				Name: "mapb",
+				Name:        "mapb",
 				Description: "Display the previous 20 location areas",
-				Callback: MapB,
+				Callback:    MapB,
+			},
+			"explore": {
+				Name:        "explore <area_name>",
+				Description: "List all the Pokemon in an area",
+				Callback:    Explore,
 			},
 		},
 	}

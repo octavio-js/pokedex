@@ -44,3 +44,37 @@ func GetMaps(url string) (result MapsResult, err error) {
 
 	return data, nil
 }
+
+func GetLocationInfo(url string) (result LocationResult, err error) {
+	if val, found := c.Get(url); found {
+		var cachedData LocationResult
+		cachedErr := json.Unmarshal(val, &cachedData)
+		if cachedErr != nil {
+			return LocationResult{}, cachedErr
+		}
+
+		return cachedData, nil
+	}
+
+	res, err := http.Get(url)
+	if err != nil {
+		return LocationResult{}, err
+	}
+	defer res.Body.Close()
+
+	var data LocationResult
+
+	bytes, err := io.ReadAll(res.Body)
+	if err != nil {
+		return LocationResult{}, err
+	}
+
+	err = json.Unmarshal(bytes, &data)
+	if err != nil {
+		return LocationResult{}, err
+	}
+
+	c.Add(url, bytes)
+
+	return data, nil
+}
