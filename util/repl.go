@@ -125,3 +125,20 @@ func Catch(config *Config) error {
 	fmt.Printf("%s ran away!\n", pokemon.Name)
 	return nil
 }
+
+func Inspect(config *Config) error {
+	if _, exists := config.Pokedex[config.Argument]; !exists {
+		fmt.Println("you have not caught that pokemon yet!")
+		return nil
+	}
+
+	pokemon := config.Pokedex[config.Argument]
+
+	fmt.Println("===========================")
+	fmt.Println("Name:", pokemon.Name)
+	fmt.Println("Height:", pokemon.Height)
+	fmt.Println("Weight:", pokemon.Weight)
+	fmt.Println("===========================")
+
+	return nil
+}

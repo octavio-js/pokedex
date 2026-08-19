@@ -42,8 +42,13 @@ func init() {
 			},
 			"catch": {
 				Name:        "catch <pokemon_name>",
-				Description: "Catch a pokemon",
+				Description: "Catch a Pokemon",
 				Callback:    Catch,
+			},
+			"inspect": {
+				Name: "inspect <pokemon_name>",
+				Description: "Inspect a Pokemon from your Pokedex",
+				Callback: Inspect,
 			},
 		},
 		Pokedex: map[string]api.PokemonResult{},
